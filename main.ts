@@ -76,5 +76,5 @@ function readDimensions(buf) {
     }
     throw new Error('JPEG file has no SOF0/SOF2 frame');
   }
-  throw new Error('entry image is neither a PNG nor a JPEG file');
+  throw new Error(`entry image is neither PNG nor JPEG (first bytes: ${buf.subarray(0, 8).toString('hex') || 'empty'})`);
 }
