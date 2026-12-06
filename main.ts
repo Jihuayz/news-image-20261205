@@ -49,6 +49,7 @@ console.log(`entry.png: ${bytes.length} bytes, ${width}x${height}, sha256 ${sha2
 // past the marker). This file is called .png but its bytes are JPEG, so
 // both shapes are recognised.
 function readDimensions(buf) {
+  if (buf.length === 0) throw new Error('entry image is empty (0 bytes)');
   const pngSig = '89504e470d0a1a0a';
   if (buf.length >= 24 && buf.subarray(0, 8).toString('hex') === pngSig) {
     if (buf.subarray(12, 16).toString('ascii') !== 'IHDR') {
